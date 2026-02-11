@@ -11,7 +11,7 @@ import (
 	"net/http"
 	"os"
 	"os/exec"
-	"path/filepath"
+	//"path/filepath" no need
 	"regexp"
 	"runtime"
 	"strconv"
@@ -284,9 +284,8 @@ func openURL(url string) error {
 		args = []string{"url.dll,FileProtocolHandler", url}
 	default: // Linux, BSD, Android, etc.
 		if isAndroid {
-			termuxBin := os.Getenv("PATH")
-			cmd = filepath.Join(termuxBin, "termux-open-url")
-		} else {
+    cmd = "termux-open-url"
+    } else {
 			cmd = "xdg-open"
 		}
 	}
